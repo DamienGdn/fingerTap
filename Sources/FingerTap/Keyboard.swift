@@ -22,24 +22,26 @@ enum Keyboard {
     /// Physical key that types `character` with the current layout (W is not at the same place
     /// in QWERTY and AZERTY). Must run on the main thread.
     static func keyCode(typing character: Character) -> UInt16? {
+        let target = String(character).lowercased()
+        return (UInt16(0)..<128).first { label(of: $0)?.lowercased() == target }
+    }
+
+    /// What the key prints with the current layout and no modifier, dead keys included
+    /// (^ on AZERTY), or nil when it prints nothing. Must run on the main thread.
+    static func label(of keyCode: UInt16) -> String? {
         guard let source = TISCopyCurrentKeyboardLayoutInputSource()?.takeRetainedValue(),
               let raw = TISGetInputSourceProperty(source, kTISPropertyUnicodeKeyLayoutData) else { return nil }
         let data = Unmanaged<CFData>.fromOpaque(raw).takeUnretainedValue() as Data
-        let target = String(character).lowercased()
-        return data.withUnsafeBytes { buffer -> UInt16? in
+        return data.withUnsafeBytes { buffer -> String? in
             guard let layout = buffer.baseAddress?.assumingMemoryBound(to: UCKeyboardLayout.self) else { return nil }
-            for code in UInt16(0)..<128 {
-                var deadKeys: UInt32 = 0
-                var length = 0
-                var characters = [UniChar](repeating: 0, count: 4)
-                let status = UCKeyTranslate(layout, code, UInt16(kUCKeyActionDisplay), 0, UInt32(LMGetKbdType()),
-                                            OptionBits(kUCKeyTranslateNoDeadKeysBit), &deadKeys, characters.count,
-                                            &length, &characters)
-                if status == noErr, String(utf16CodeUnits: characters, count: length).lowercased() == target {
-                    return code
-                }
-            }
-            return nil
+            var deadKeys: UInt32 = 0
+            var length = 0
+            var characters = [UniChar](repeating: 0, count: 4)
+            let status = UCKeyTranslate(layout, keyCode, UInt16(kUCKeyActionDisplay), 0, UInt32(LMGetKbdType()),
+                                        OptionBits(kUCKeyTranslateNoDeadKeysBit), &deadKeys, characters.count,
+                                        &length, &characters)
+            guard status == noErr, length > 0 else { return nil }
+            return String(utf16CodeUnits: characters, count: length)
         }
     }
 }
@@ -57,8 +59,10 @@ extension KeyShortcut {
             36: "↩", 48: "⇥", 49: "Space", 51: "⌫", 117: "⌦", 123: "←", 124: "→", 125: "↓", 126: "↑",
             115: "↖", 119: "↘", 116: "⇞", 121: "⇟",
         ]
-        let label = special[event.keyCode] ?? event.charactersIgnoringModifiers?.uppercased() ?? ""
-        guard !label.isEmpty else { return nil }
+        // A dead key (^ on AZERTY) has no characters in its event: ask the layout instead.
+        let characters = event.charactersIgnoringModifiers.flatMap { $0.isEmpty ? nil : $0 }
+        guard let label = special[event.keyCode] ?? (characters ?? Keyboard.label(of: event.keyCode))?.uppercased()
+        else { return nil }
         self.init(keyCode: event.keyCode, modifiers: modifiers, key: label)
     }
 }
