@@ -96,10 +96,10 @@ public struct TouchdownDetector: Sendable {
     }
 }
 
-/// Recognizes the gestures FingerTap acts on, with 3 to 5 fingers: double taps
+/// Recognizes the gestures FingerTap acts on, with 2 to 5 fingers: double taps
 /// (two taps with the same number of fingers in quick succession) and swipes.
 public struct GestureDetector: Sendable {
-    public static let fingerRange = 3...5
+    public static let fingerRange = 2...5
 
     /// Longest pause between the end of the first tap and the end of the second.
     public var maxDoubleTapInterval: TimeInterval = 0.5

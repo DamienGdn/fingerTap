@@ -21,7 +21,10 @@
 "Add an App" = "Ajouter une app";
 "Add an app with +, then record a shortcut for each gesture." = "Ajoute une app avec +, puis enregistre un raccourci pour chaque geste.";
 "Allow Accessibility so taps can send shortcuts." = "Autorise l'Accessibilité pour que les gestes envoient les raccourcis.";
-"Double tap or swipe with 3, 4 or 5 fingers." = "Double tap ou glisser avec 3, 4 ou 5 doigts.";
+"Double tap or swipe with 2 to 5 fingers." = "Double tap ou glisser avec 2 à 5 doigts.";
+"macOS also scrolls on every 2-finger swipe: this shortcut fires while scrolling." = "macOS fait aussi défiler à chaque glissement à 2 doigts : ce raccourci se déclenchera en défilant.";
+"macOS also runs Smart Zoom on a 2-finger double tap." = "macOS lance aussi le zoom intelligent sur un double tap à 2 doigts.";
+"macOS also right-clicks on each 2-finger tap." = "macOS fait aussi un clic secondaire à chaque tap à 2 doigts.";
 "Enabled" = "Activé";
 "Fingers" = "Doigts";
 "Grant Access…" = "Autoriser…";

@@ -11,7 +11,7 @@
 **FingerTap** is a tiny menu bar app that turns multi-finger trackpad gestures into keyboard shortcuts,
 configured app by app.
 
-- **Gestures**: double tap and swipe up / down / left / right, with 3, 4 or 5 fingers.
+- **Gestures**: double tap and swipe up / down / left / right, with 2, 3, 4 or 5 fingers.
 - **Per app**: the same gesture can close a tab in Chrome and run a build in Xcode.
 - **Any keyboard layout**: shortcuts are recorded by physical key, so AZERTY, QWERTY… all work.
 - **Conflict hints**: warns when macOS already uses a gesture (Mission Control, App Exposé, Look Up…).

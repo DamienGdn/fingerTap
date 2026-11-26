@@ -84,12 +84,23 @@ final class GestureDetectorTests: XCTestCase {
         XCTAssertNil(tap(&detector, fingers: 4, at: 0.6))
     }
 
-    func testTwoFingerGesturesAreIgnored() {
+    func testTwoFingerGestures() {
         var detector = GestureDetector()
         XCTAssertNil(tap(&detector, fingers: 2, at: 0))
-        XCTAssertNil(tap(&detector, fingers: 2, at: 0.3))
+        XCTAssertEqual(tap(&detector, fingers: 2, at: 0.3), .doubleTap)
         _ = detector.feed(fingers(2), at: 1)
         _ = detector.feed(fingers(2, dy: -0.3), at: 1.2)
+        let result = detector.feed([], at: 1.25).gesture
+        XCTAssertEqual(result?.gesture, .swipeDown)
+        XCTAssertEqual(result?.fingers, 2)
+    }
+
+    func testOneFingerGesturesAreIgnored() {
+        var detector = GestureDetector()
+        XCTAssertNil(tap(&detector, fingers: 1, at: 0))
+        XCTAssertNil(tap(&detector, fingers: 1, at: 0.3))
+        _ = detector.feed(fingers(1), at: 1)
+        _ = detector.feed(fingers(1, dy: -0.3), at: 1.2)
         XCTAssertNil(detector.feed([], at: 1.25).gesture)
     }
 

@@ -40,6 +40,7 @@ enum SystemGestures {
 
     /// What macOS also does on this gesture, or nil when it is free.
     static func conflict(_ gesture: Gesture, fingers: Int) -> String? {
+        if fingers == 2 { return twoFingerConflict(gesture) }
         let prefix: String
         switch fingers {
         case 3: prefix = "TrackpadThreeFinger"
@@ -62,6 +63,20 @@ enum SystemGestures {
             guard isOn(prefix + "HorizSwipeGesture") else { return nil }
             return String(localized: "macOS also switches pages or full-screen apps. Change it in System Settings > Trackpad > More Gestures.")
         }
+    }
+
+    /// Two fingers is what macOS scrolls, zooms and right-clicks with.
+    private static func twoFingerConflict(_ gesture: Gesture) -> String? {
+        guard gesture == .doubleTap else {
+            return String(localized: "macOS also scrolls on every 2-finger swipe: this shortcut fires while scrolling.")
+        }
+        if isOn("TrackpadTwoFingerDoubleTapGesture") {
+            return String(localized: "macOS also runs Smart Zoom on a 2-finger double tap.")
+        }
+        if isOn("Clicking"), isOn("TrackpadRightClick") {
+            return String(localized: "macOS also right-clicks on each 2-finger tap.")
+        }
+        return nil
     }
 
     private static func isOn(_ key: String) -> Bool {

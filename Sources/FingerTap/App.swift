@@ -101,7 +101,7 @@ struct MenuView: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 Text("Last gesture").font(.caption2.weight(.semibold)).foregroundStyle(.secondary).textCase(.uppercase)
-                Text(model.lastEvent ?? String(localized: "Double tap or swipe with 3, 4 or 5 fingers."))
+                Text(model.lastEvent ?? String(localized: "Double tap or swipe with 2 to 5 fingers."))
                     .font(.callout).lineLimit(2)
                     .contentTransition(.opacity)
                     .animation(.default, value: model.lastEvent)
